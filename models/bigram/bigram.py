@@ -73,7 +73,7 @@ def train(steps, lr, log_every=200, seed=SEED):
 
 # %%
 # Save / Load Utils
-WEIGHTS_FILE = os.path.join(BASE_DIR, f"bigram_W{SUFFIX}.npy")
+WEIGHTS_FILE = os.path.join(BASE_DIR, "models", "bigram", f"bigram_W{SUFFIX}.npy")
 
 def save_weights():
     np.save(WEIGHTS_FILE, W)
