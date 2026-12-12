@@ -8,7 +8,7 @@ from core.layers import Embedding, Linear
 # %%
 # Settings
 BATCH_SIZE = 4
-BLOCK_SIZE = 9
+BLOCK_SIZE = 8
 D = 64 # embedding size
 SEED = 42
 BASE_DIR = os.getcwd()

@@ -39,4 +39,44 @@ class Embedding:
         np.add.at(self.dtable, self.x, dout)
         return None
 
+# %%
+class Window:
+    """
+    Glue each position's vector to the vectors of the n-1 tokens before it.
+    x: (B, T, D) -> (B, T, n*D) where n is the windows size
+    Order inside n*D matters: oldest token first, current token last.
+    Positions before the start of the snippet are zeros.
+    """
+
+    def __init__(self, n):
+        self.n = n
+
+    def forward(self, x):
+        B, T, D = x.shape
+        self.D = D
+        parts = []
+        for slot in range(self.n):
+            back = self.n - 1 - slot    # how many tokens back this slot looks
+            shifted = np.zeros_like(x)
+            if back < T:
+                shifted[:, back:] = x[:, :T - back]
+            parts.append(shifted)
+        return np.concatenate(parts, axis=-1)   # (B, T, n*D)
+
+    def backward(self, dout):
+        # Split dout into n pieces of D numbers, shift each piece back to the
+        # position its vector came from, and ADD (each vector was used n times)
+        B, T, _ = dout.shape
+        D = self.D
+        dx = np.zeros((B, T, D))
+        for slot in range(self.n):
+            back = self.n - 1 - slot
+            piece = dout[:, :, slot * D : (slot + 1) * D]
+            if back < T:
+                dx[:, :T - back] += piece[:, back:]
+        return dx
+
+# %%
+
+
 

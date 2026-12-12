@@ -1,16 +1,17 @@
 {
-  "model": "factored bigram",
-  "created": "2026-12-12 14:25:48",
-  "seconds": 466.1,
+  "model": "window",
+  "created": "2026-12-12 17:41:46",
+  "seconds": 95.4,
   "setup": {
     "vocab_size": 457,
     "embedding_dim": 64,
-    "parameters": 58953,
+    "window": 3,
+    "parameters": 117449,
     "train_tokens": 43354,
     "val_tokens": 4818,
     "context_used": 1,
     "batch_size": 4,
-    "block_size": 9,
+    "block_size": 8,
     "steps": 20000,
     "lr": 1.0,
     "seed": 42,
@@ -19,29 +20,29 @@
   "loss_nats_per_token": {
     "uniform_guess_ln_V": 6.124683390894205,
     "untrained": {
-      "train": 6.124696705436426,
-      "val": 6.1246765176356535,
-      "val_perplexity": 456.9968589316368
+      "train": 6.124676772801454,
+      "val": 6.124662282367088,
+      "val_perplexity": 456.9903535049196
     },
     "trained_sgd": {
-      "train": 3.5900515157656008,
-      "val": 3.9700510730856986,
-      "val_perplexity": 52.98723699226563
+      "train": 2.965608107032374,
+      "val": 4.036276051147413,
+      "val_perplexity": 56.61511795076142
     }
   },
   "training_curve_avg_loss_per_block": {
     "every_step": 2000,
     "losses": [
-      4.942111160328821,
-      4.000896935111978,
-      3.770035931408401,
-      3.693313188753266,
-      3.6450552884151874,
-      3.6316463012072737,
-      3.6104687386771346,
-      3.6022184540481224,
-      3.592644543567895,
-      3.5964707551464303
+      4.820388149418284,
+      3.7004032593272695,
+      3.3587092292087,
+      3.2091486956155166,
+      3.112308237378952,
+      3.063923599997378,
+      3.0388947937756656,
+      2.994346492656977,
+      2.9975029082135007,
+      2.990965144412596
     ]
   },
   "samples": {
@@ -49,9 +50,9 @@
     "n_new_tokens": 40,
     "seed": 0,
     "text": {
-      "temperature_1": "The Roman lifa). Roman lay as from Roman \"sibects. Sys (Crian to vity terraprize was a nates, but th",
-      "temperature_0.5": "The Roman Empire cachil a play\", ban during the reaus, and the republic stition of mets of the Empire,",
-      "temperature_0": "The Roman Empire was a pristatin the Empire was a pristatin the Empire was a pristatin the Empire was a pristatin the"
+      "temperature_1": "The Roman Empire cairs. The Roman artiat (ludarshis sre-mented by the earliy by contract and freroading",
+      "temperature_0.5": "The Roman Empire cares. The ppopted hussing the distinction and the lackeducation placked a maristic of",
+      "temperature_0": "The Roman Empire collass of the Empire, but the emperor in imperial prostinces from the register of the finer Greek mo"
     }
   }
 }
