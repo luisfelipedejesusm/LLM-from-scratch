@@ -10,7 +10,7 @@ LOG_EVERY = 2000
 LR = 1.0
 N_NEW = 40
 BASE_DIR = os.getcwd()
-STATS_FILE = os.path.join(BASE_DIR, "stats", f"factored_bigram_stats{SUFFIX}.json")
+STATS_FILE = os.path.join(BASE_DIR, "stats", f"window_stats{SUFFIX}.json")
 COMPARE = {
     "bigram": os.path.join(BASE_DIR, "stats", f"bigram_stats{SUFFIX}.json"),
     "factored_bigram": os.path.join(BASE_DIR, "stats", f"factored_bigram_stats{SUFFIX}.json")
