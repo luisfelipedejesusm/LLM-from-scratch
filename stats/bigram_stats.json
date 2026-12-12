@@ -1,0 +1,75 @@
+{
+  "model": "bigram",
+  "created": "2026-12-12 14:28:28",
+  "seconds": 8.8,
+  "setup": {
+    "vocab_size": 457,
+    "parameters": 208849,
+    "train_tokens": 43354,
+    "val_tokens": 4818,
+    "context_used": 1,
+    "batch_size": 4,
+    "block_size": 8,
+    "steps": 20000,
+    "lr": 10,
+    "seed": 42,
+    "eval_block": 8
+  },
+  "loss_nats_per_token": {
+    "uniform_guess_ln_V": 6.124683390894205,
+    "untrained": {
+      "train": 6.12473201751709,
+      "val": 6.124979496002197,
+      "val_perplexity": 457.1353400708069
+    },
+    "counted_table_by_alpha": {
+      "1e-09": {
+        "train": 3.360259981891101,
+        "val": 5.758225644342769
+      },
+      "0.01": {
+        "train": 3.3858760018313454,
+        "val": 4.053880675589701
+      },
+      "0.1": {
+        "train": 3.5639698463899387,
+        "val": 4.0020249874058225
+      },
+      "1": {
+        "train": 4.294040486974849,
+        "val": 4.523467009651789
+      }
+    },
+    "coutned_table_best_alpha": "0.1",
+    "trained_sgd": {
+      "train": 3.507290840148926,
+      "val": 4.0480875968933105,
+      "val_perplexity": 57.28779486284791
+    }
+  },
+  "training_curve_avg_loss_per_block": {
+    "every_step": 2000,
+    "losses": [
+      4.625328063964844,
+      3.921560525894165,
+      3.749545097351074,
+      3.6680562496185303,
+      3.6093084812164307,
+      3.5791141986846924,
+      3.5509419441223145,
+      3.535827159881592,
+      3.523291826248169,
+      3.5188729763031006
+    ]
+  },
+  "samples": {
+    "prompt": "The Roman",
+    "n_new_tokens": 40,
+    "seed": 0,
+    "text": {
+      "temperature_1": "The Roman las'). == esson by ?perEurvate sters (5?ese at?were lisinith and kinities. S",
+      "temperature_0.5": "The Roman Empire cachil to the emperor \", bection to the reaual til milition. The scultustinclud",
+      "temperature_0": "The Roman Empire was a primarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmarmar"
+    }
+  }
+}

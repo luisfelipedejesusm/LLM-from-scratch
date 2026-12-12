@@ -10,7 +10,7 @@ LOG_EVERY = 2000
 LR = 10
 N_NEW = 40
 BASE_DIR = os.getcwd()
-STATS_FILE = os.path.join(BASE_DIR, f"bigram_stats{SUFFIX}.json")
+STATS_FILE = os.path.join(BASE_DIR, "stats", f"bigram_stats{SUFFIX}.json")
 
 # %%
 EVAL_BLOCK = bigram.BLOCK_SIZE # Same for every model so we can compare
@@ -98,6 +98,7 @@ stats = {
 stats
 
 # %%
-
+with open(STATS_FILE, "w", encoding="utf-8") as f:
+    json.dump(stats, f, indent=2)
 
 
